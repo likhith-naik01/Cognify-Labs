@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # ───────────────────────────────────────────────────────────────────────
+  # PostgreSQL Database with pgvector extension
+  # ───────────────────────────────────────────────────────────────────────
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: learnmind_postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-learnmind}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-learnmind_dev}
+      POSTGRES_DB: ${DB_NAME:-learnmind_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/db/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-learnmind}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - learnmind_network
+
+  # ───────────────────────────────────────────────────────────────────────
+  # FastAPI Backend Server
+  # ───────────────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: learnmind_backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${DB_USER:-learnmind}:${DB_PASSWORD:-learnmind_dev}@postgres:5432/${DB_NAME:-learnmind_db}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4-turbo-preview}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DEBUG: ${DEBUG:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - backend_logs:/app/logs
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - learnmind_network
+
+  # ───────────────────────────────────────────────────────────────────────
+  # pgAdmin - PostgreSQL GUI Management Tool
+  # ───────────────────────────────────────────────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: learnmind_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@learnmind.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - learnmind_network
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+  backend_logs:
+    driver: local
+
+networks:
+  learnmind_network:
+    driver: bridge
