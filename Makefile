@@ -1,12 +1,12 @@
 .PHONY: help install dev start stop logs clean test format lint type-check docker-build docker-up docker-down db-init
 
 # ═════════════════════════════════════════════════════════════════════════
-# LearnMind AI - Development Makefile
+# Cognify Labs - Development Makefile
 # Common tasks for development and deployment
 # ═════════════════════════════════════════════════════════════════════════
 
 help:
-	@echo "LearnMind AI - Available Commands"
+	@echo "Cognify Labs - Available Commands"
 	@echo ""
 	@echo "Development:"
 	@echo "  make install        Install all dependencies (backend + frontend)"
@@ -70,10 +70,10 @@ dev-frontend:
 
 dev:
 	@echo "Starting development servers..."
-	@echo "Backend will run on http://localhost:8000"
-	@echo "Frontend will run on http://localhost:3000"
+	@echo "Backend will run on http://localhost:4001"
+	@echo "Frontend will run on http://localhost:5001"
 	@echo "Starting in parallel..."
-	@(cd backend && uvicorn main:app --reload --host 0.0.0.0 --port 8000) & \
+	@(cd backend && uvicorn main:app --reload --host 0.0.0.0 --port 4001) & \
 	(cd frontend && npm run dev)
 
 # ─────────────────────────────────────────────────────────────────────
@@ -108,7 +108,7 @@ docker-sh:
 
 docker-psql:
 	@echo "Connecting to PostgreSQL..."
-	docker-compose exec postgres psql -U learnmind learnmind_db
+	docker-compose exec postgres psql -U cognify cognify_db
 
 # ─────────────────────────────────────────────────────────────────────
 # Database

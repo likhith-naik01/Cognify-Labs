@@ -1,5 +1,5 @@
 # ═════════════════════════════════════════════════════════════════════════
-# LearnMind AI Backend - Production Dockerfile
+# Cognify Labs Backend - Production Dockerfile
 # Builds containerized FastAPI application with all dependencies
 # ═════════════════════════════════════════════════════════════════════════
 

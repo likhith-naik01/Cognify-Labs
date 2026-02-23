@@ -1,4 +1,4 @@
-# LearnMind AI - Backend API
+# Cognify Labs - Backend API
 
 Powerful FastAPI backend for AI-driven learning platform. Convert YouTube videos and PDFs into flashcards, quizzes, and interactive AI chat.
 
@@ -39,7 +39,7 @@ cp .env.example .env
 
 # Edit .env with your values
 OPENAI_API_KEY=sk-...
-DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/learnmind_db
+DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/cognify_db
 ```
 
 ### 3. Install Dependencies
@@ -53,8 +53,8 @@ pip install -r requirements.txt
 ```bash
 # The migrations will run automatically on startup
 # Or manually:
-psql -U postgres -d learnmind_db -f db/migrations/001_init.sql
-psql -U postgres -d learnmind_db -f db/migrations/002_vector.sql
+psql -U postgres -d cognify_db -f db/migrations/001_init.sql
+psql -U postgres -d cognify_db -f db/migrations/002_vector.sql
 ```
 
 ### 5. Run Application
@@ -277,8 +277,8 @@ pytest --cov=services --cov=api
 
 ### Docker
 ```bash
-docker build -t learnmind-backend .
-docker run -p 8000:8000 --env-file .env learnmind-backend
+docker build -t cognify-backend .
+docker run -p 8000:8000 --env-file .env cognify-backend
 ```
 
 ## 📖 Documentation

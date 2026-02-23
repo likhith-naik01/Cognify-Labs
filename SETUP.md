@@ -1,6 +1,6 @@
-# LearnMind AI - Complete Setup Guide
+# Cognify Labs - Complete Setup Guide
 
-Comprehensive guide to set up the LearnMind AI project locally or for deployment.
+Comprehensive guide to set up the Cognify Labs project locally or for deployment.
 
 ## 📋 Table of Contents
 
@@ -28,8 +28,8 @@ Before starting, ensure you have:
 ### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/learnmind-ai.git
-cd learnmind-ai
+git clone https://github.com/likhith-naik01/Cognify-Labs.git
+cd Cognify-Labs
 ```
 
 ### Step 2: Install Backend Dependencies
@@ -63,10 +63,10 @@ npm install
 
 ```bash
 # Start PostgreSQL with pgvector
-docker run --name learnmind-postgres \
-  -e POSTGRES_USER=learnmind \
-  -e POSTGRES_PASSWORD=learnmind_dev \
-  -e POSTGRES_DB=learnmind_db \
+docker run --name cognify-postgres \
+  -e POSTGRES_USER=cognify \
+  -e POSTGRES_PASSWORD=cognify_dev \
+  -e POSTGRES_DB=cognify_db \
   -p 5432:5432 \
   -v postgres_data:/var/lib/postgresql/data \
   pgvector/pgvector:pg16
@@ -77,7 +77,7 @@ docker run --name learnmind-postgres \
 1. Install PostgreSQL 13+
 2. Create database:
    ```sql
-   CREATE DATABASE learnmind_db;
+   CREATE DATABASE cognify_db;
    ```
 3. Install pgvector:
    ```sql
@@ -106,7 +106,7 @@ EMBEDDING_MODEL=text-embedding-3-small
 # ─────────────────────────────────────────────────────────────────
 # Database Configuration
 # ─────────────────────────────────────────────────────────────────
-DATABASE_URL=postgresql+asyncpg://learnmind:learnmind_dev@localhost:5432/learnmind_db
+DATABASE_URL=postgresql+asyncpg://cognify:cognify_dev@localhost:5432/cognify_db
 
 # ─────────────────────────────────────────────────────────────────
 # Application Settings
@@ -135,7 +135,7 @@ CHUNK_OVERLAP=150
 cd frontend
 cat > .env.local << EOF
 NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
-NEXT_PUBLIC_APP_NAME=LearnMind AI
+NEXT_PUBLIC_APP_NAME=Cognify Labs
 EOF
 ```
 
@@ -175,16 +175,16 @@ This will start:
 
 ```bash
 cd backend
-docker build -t learnmind-backend .
+docker build -t cognify-backend .
 ```
 
 #### Run Backend Container
 
 ```bash
 docker run -p 8000:8000 \
-  -e DATABASE_URL=postgresql+asyncpg://user:pass@postgres:5432/learnmind_db \
+  -e DATABASE_URL=postgresql+asyncpg://user:pass@postgres:5432/cognify_db \
   -e OPENAI_API_KEY=sk-your-key \
-  learnmind-backend
+  cognify-backend
 ```
 
 ### Docker Compose Commands
@@ -204,7 +204,7 @@ docker-compose down
 docker-compose down -v
 
 # Access database shell
-docker-compose exec postgres psql -U learnmind learnmind_db
+docker-compose exec postgres psql -U cognify cognify_db
 
 # Access backend shell
 docker-compose exec backend bash
@@ -289,7 +289,7 @@ All services start automatically.
 - **Backend API**: http://localhost:8000
 - **API Documentation**: http://localhost:8000/api/v1/docs
 - **pgAdmin (Database UI)**: http://localhost:5050
-  - Email: `admin@learnmind.com`
+  - Email: `admin@cogifylabs.com`
   - Password: `admin`
 
 ---
@@ -346,13 +346,13 @@ All services start automatically.
 
 ```bash
 # Build image
-docker build -t yourusername/learnmind-backend .
+docker build -t yourusername/cognify-backend .
 
 # Login to Docker Hub
 docker login
 
 # Push image
-docker push yourusername/learnmind-backend
+docker push yourusername/cognify-backend
 
 # Pull and run
 docker run -p 8000:8000 \

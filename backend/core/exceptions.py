@@ -4,49 +4,49 @@ from typing import Optional
 from loguru import logger
 
 
-class LearnMindException(HTTPException):
-    """Base exception for LearnMind AI"""
+class CognifyException(HTTPException):
+    """Base exception for Cognify Labs"""
     def __init__(self, status_code: int, detail: str):
         super().__init__(status_code=status_code, detail=detail)
 
 
-class ValidationError(LearnMindException):
+class ValidationError(CognifyException):
     """Validation error (422)"""
     def __init__(self, detail: str):
         super().__init__(status_code=422, detail=detail)
 
 
-class SessionNotFound(LearnMindException):
+class SessionNotFound(CognifyException):
     """Session not found (404)"""
     def __init__(self, detail: str = "Session not found"):
         super().__init__(status_code=404, detail=detail)
 
 
-class AIServiceError(LearnMindException):
+class AIServiceError(CognifyException):
     """AI service error (503)"""
     def __init__(self, detail: str):
         super().__init__(status_code=503, detail=detail)
 
 
-class FileTooLarge(LearnMindException):
+class FileTooLarge(CognifyException):
     """File too large (413)"""
     def __init__(self, detail: str = "File too large"):
         super().__init__(status_code=413, detail=detail)
 
 
-class TranscriptUnavailable(LearnMindException):
+class TranscriptUnavailable(CognifyException):
     """Transcript unavailable (400)"""
     def __init__(self, reason: str = "Transcript not available"):
         super().__init__(status_code=400, detail=reason)
 
 
-class DatabaseError(LearnMindException):
+class DatabaseError(CognifyException):
     """Database error (500)"""
     def __init__(self, detail: str = "Database error"):
         super().__init__(status_code=500, detail=detail)
 
 
-class InvalidInput(LearnMindException):
+class InvalidInput(CognifyException):
     """Invalid input (400)"""
     def __init__(self, detail: str):
         super().__init__(status_code=400, detail=detail)
@@ -57,9 +57,9 @@ def setup_exception_handlers(app: FastAPI):
     Setup global exception handlers for the FastAPI application.
     """
     
-    @app.exception_handler(LearnMindException)
-    async def learnmind_exception_handler(request, exc: LearnMindException):
-        logger.error(f"LearnMind exception: {exc.detail} (status: {exc.status_code})")
+    @app.exception_handler(CognifyException)
+    async def cognify_exception_handler(request, exc: CognifyException):
+        logger.error(f"Cognify exception: {exc.detail} (status: {exc.status_code})")
         return JSONResponse(
             status_code=exc.status_code,
             content={"error": exc.detail, "code": exc.status_code}

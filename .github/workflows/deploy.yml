@@ -1,4 +1,4 @@
-name: Deploy LearnMind AI
+name: Deploy Cognify Labs
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
         image: pgvector/pgvector:pg15
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: learnmind_test
+          POSTGRES_DB: cognify_test
         options: >-
           --health-cmd pg_isready
           --health-interval 10s

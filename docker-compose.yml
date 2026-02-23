@@ -17,7 +17,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./backend/db/migrations:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-learnmind}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cognify}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -31,9 +31,9 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: learnmind_backend
+    container_name: cognify_backend
     environment:
-      DATABASE_URL: postgresql+asyncpg://${DB_USER:-learnmind}:${DB_PASSWORD:-learnmind_dev}@postgres:5432/${DB_NAME:-learnmind_db}
+      DATABASE_URL: postgresql+asyncpg://${DB_USER:-cognify}:${DB_PASSWORD:-cognify_dev}@postgres:5432/${DB_NAME:-cognify_db}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4-turbo-preview}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
@@ -41,7 +41,7 @@ services:
       DEBUG: ${DEBUG:-true}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
     ports:
-      - "8000:8000"
+      - "4001:8000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -50,16 +50,16 @@ services:
       - backend_logs:/app/logs
     command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
     networks:
-      - learnmind_network
+      - cognify_network
 
   # ───────────────────────────────────────────────────────────────────────
   # pgAdmin - PostgreSQL GUI Management Tool
   # ───────────────────────────────────────────────────────────────────────
   pgadmin:
     image: dpage/pgadmin4:latest
-    container_name: learnmind_pgadmin
+    container_name: cognify_pgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@learnmind.com}
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@cogifylabs.com}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
     ports:
       - "5050:80"
@@ -79,5 +79,5 @@ volumes:
     driver: local
 
 networks:
-  learnmind_network:
+  cognify_network:
     driver: bridge

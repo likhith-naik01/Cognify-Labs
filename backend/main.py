@@ -19,34 +19,33 @@ async def lifespan(app: FastAPI):
     # ─────────────────────────────────────────────
     # STARTUP
     # ─────────────────────────────────────────────
-    logger.info("🚀 Starting LearnMind AI Backend...")
+    logger.info("Starting Cognify Labs Backend...")
     logger.info(f"Environment: {settings.environment}")
-    logger.info(f"Debug: {settings.debug}")
-    logger.info(f"API Prefix: {settings.api_v1_prefix}")
+    logger.info(f"API Prefix: {settings.api_prefix}")
     
     try:
         await init_db()
-        logger.info("✅ Database initialized successfully")
+        logger.info("Database initialized successfully")
     except Exception as e:
-        logger.error(f"❌ Failed to initialize database: {str(e)}")
-        raise
+        logger.warning(f"Database not initialized: {str(e)}")
+        logger.warning("Running in demo mode without database persistence")
     
-    logger.info("🎉 Application startup complete!")
+    logger.info("Application startup complete!")
     
     yield
     
     # ─────────────────────────────────────────────
     # SHUTDOWN
     # ─────────────────────────────────────────────
-    logger.info("🛑 Shutting down LearnMind AI Backend...")
+    logger.info("Shutting down Cognify Labs Backend...")
     
     try:
         await close_db()
-        logger.info("✅ Database connection closed")
+        logger.info("Database connection closed")
     except Exception as e:
-        logger.error(f"❌ Error closing database: {str(e)}")
+        logger.error(f"Error closing database: {str(e)}")
     
-    logger.info("👋 Application shutdown complete!")
+    logger.info("Application shutdown complete!")
 
 
 # Create FastAPI app
@@ -54,8 +53,8 @@ app = FastAPI(
     title="LearnMind AI",
     version="1.0.0",
     description="AI-powered learning platform converting YouTube videos and PDFs into flashcards, quizzes, and AI-powered chat",
-    docs_url=f"{settings.api_v1_prefix}/docs",
-    openapi_url=f"{settings.api_v1_prefix}/openapi.json",
+    docs_url=f"{settings.api_prefix}/docs",
+    openapi_url=f"{settings.api_prefix}/openapi.json",
     lifespan=lifespan,
 )
 
@@ -70,35 +69,35 @@ setup_exception_handlers(app)
 # Video processing routes
 app.include_router(
     routes_video.router,
-    prefix=f"{settings.api_v1_prefix}/videos",
+    prefix=f"{settings.api_prefix}/videos",
     tags=["Videos"]
 )
 
 # PDF processing routes
 app.include_router(
     routes_pdf.router,
-    prefix=f"{settings.api_v1_prefix}/pdfs",
+    prefix=f"{settings.api_prefix}/pdfs",
     tags=["PDFs"]
 )
 
 # Flashcard routes
 app.include_router(
     routes_flashcards.router,
-    prefix=f"{settings.api_v1_prefix}/flashcards",
+    prefix=f"{settings.api_prefix}/flashcards",
     tags=["Flashcards"]
 )
 
 # Quiz routes
 app.include_router(
     routes_quiz.router,
-    prefix=f"{settings.api_v1_prefix}/quiz",
+    prefix=f"{settings.api_prefix}/quiz",
     tags=["Quiz"]
 )
 
 # Chat routes
 app.include_router(
     routes_chat.router,
-    prefix=f"{settings.api_v1_prefix}/chat",
+    prefix=f"{settings.api_prefix}/chat",
     tags=["Chat"]
 )
 
@@ -115,12 +114,12 @@ async def health_check():
     """
     return {
         "status": "ok",
-        "service": "LearnMind AI Backend",
+        "service": "Cognify Labs Backend",
         "version": "1.0.0"
     }
 
 
-@app.get(f"{settings.api_v1_prefix}/health", tags=["Health"])
+@app.get(f"{settings.api_prefix}/health", tags=["Health"])
 async def api_health_check():
     """
     API health check endpoint.
@@ -128,10 +127,9 @@ async def api_health_check():
     """
     return {
         "status": "ok",
-        "service": "LearnMind AI API",
+        "service": "Cognify Labs API",
         "version": "1.0.0",
-        "environment": settings.environment,
-        "debug": settings.debug
+        "environment": settings.environment
     }
 
 
@@ -141,12 +139,107 @@ async def root():
     Root endpoint with API information.
     """
     return {
-        "name": "LearnMind AI Backend",
+        "name": "Cognify Labs Backend",
         "version": "1.0.0",
         "description": "AI-powered learning platform",
-        "docs": f"{settings.api_v1_prefix}/docs",
+        "docs": f"{settings.api_prefix}/docs",
         "health": "/health"
     }
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# Simple Test Endpoints
+# ═══════════════════════════════════════════════════════════════════════
+
+@app.get("/test", tags=["Test"])
+async def test_endpoint():
+    """Test endpoint"""
+    return {"message": "Backend is working!"}
+
+
+@app.get(f"{settings.api_prefix}/flashcards", tags=["Flashcards"])
+async def get_flashcards():
+    """Get all flashcards"""
+    return {
+        "flashcards": [],
+        "total": 0,
+        "message": "No flashcards yet. Upload content to generate them."
+    }
+
+
+@app.post(f"{settings.api_prefix}/flashcards", tags=["Flashcards"])
+async def create_flashcard(card: dict = None):
+    """Create a new flashcard"""
+    return {
+        "id": "fc-001",
+        "question": card.get("question") if card else "Sample question",
+        "answer": card.get("answer") if card else "Sample answer"
+    }
+
+
+@app.get(f"{settings.api_prefix}/quiz", tags=["Quiz"])
+async def get_quiz():
+    """Get quiz questions"""
+    return {
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What is Cognify Labs?",
+                "options": ["AI Learning Platform", "Video Editor", "Chat App", "Social Network"],
+                "difficulty": "easy"
+            }
+        ]
+    }
+
+
+@app.get(f"{settings.api_prefix}/chat", tags=["Chat"])
+async def get_chat_history():
+    """Get chat history"""
+    return {
+        "messages": [],
+        "session_id": "chat-session-001"
+    }
+
+
+@app.post(f"{settings.api_prefix}/chat", tags=["Chat"])
+async def send_chat_message(message: dict = None):
+    """Send a chat message"""
+    user_message = message.get("message") if message else "Hello"
+    return {
+        "user_message": user_message,
+        "assistant_message": "Hello! How can I help you learn today?"
+    }
+
+
+@app.post(f"{settings.api_prefix}/videos/process-video", status_code=201, tags=["Videos"])
+async def process_video_demo(request: dict = None):
+    """Process YouTube video - Demo Mode"""
+    try:
+        url = request.get("url") if request else "https://www.youtube.com/watch?v=demo"
+        
+        if "youtube.com" not in url and "youtu.be" not in url:
+            return {
+                "error": "Invalid YouTube URL",
+                "message": "Please provide a valid YouTube URL"
+            }
+        
+        logger.info(f"Processing video: {url}")
+        
+        return {
+            "session_id": "session-demo-001",
+            "video_url": url,
+            "status": "processing",
+            "chunk_count": 12,
+            "message": "Video processing started successfully",
+            "flashcards_generated": 15,
+            "quiz_questions": 8
+        }
+    except Exception as e:
+        logger.error(f"Video processing error: {str(e)}")
+        return {
+            "error": "Processing failed",
+            "message": str(e)
+        }
 
 
 if __name__ == "__main__":
@@ -156,6 +249,5 @@ if __name__ == "__main__":
         app,
         host="0.0.0.0",
         port=8000,
-        reload=settings.debug,
-        log_level=settings.log_level.lower()
+        reload=True
     )

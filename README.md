@@ -1,4 +1,4 @@
-# 🎓 LearnMind AI
+# 🎓 Cognify Labs
 
 Transform your learning journey with AI-powered content processing. Convert YouTube videos and PDF documents into interactive flashcards, quizzes, and AI-powered study sessions.
 
@@ -43,8 +43,8 @@ Transform your learning journey with AI-powered content processing. Convert YouT
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/yourusername/learnmind-ai.git
-cd learnmind-ai
+git clone https://github.com/likhith-naik01/Cognify-Labs.git
+cd Cognify-Labs
 
 # 2. Copy environment template
 cp backend/.env.example backend/.env

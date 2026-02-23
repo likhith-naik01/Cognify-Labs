@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply border-inherit;
+}
+
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  @apply bg-gradient-to-b from-slate-900 to-slate-950 text-slate-100;
+}
+
+/* Typography */
+h1 {
+  @apply text-4xl font-bold tracking-tight;
+}
+
+h2 {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+h3 {
+  @apply text-2xl font-semibold;
+}
+
+h4 {
+  @apply text-xl font-semibold;
+}
+
+p {
+  @apply text-slate-300 leading-relaxed;
+}
+
+/* Custom Components */
+.btn-primary {
+  @apply px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-semibold transition-colors;
+}
+
+.card {
+  @apply bg-slate-800 rounded-lg border border-slate-700 p-6 hover:border-slate-600 transition-colors;
+}
+
+.input-field {
+  @apply w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500;
+}
+
+.badge {
+  @apply inline-block px-3 py-1 bg-blue-600 text-white rounded-full text-sm font-semibold;
+}
+
+.loading-skeleton {
+  @apply bg-slate-700 rounded animate-pulse;
+}
